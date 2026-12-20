@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khairo Ummah Dalimunthe | Starfield Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+    <!-- Latar belakang Starfield: langit twilight, bintang jatuh biru, dan kelipan bintang -->
+    <div class="starfield-stage" aria-hidden="true">
+        <canvas id="starfieldCanvas" class="starfield-canvas"></canvas>
+    </div>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigasi utama">
+            <a href="#home" class="brand-logo">
+                <svg class="brand-spark" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" fill="currentColor"/>
+                </svg>
+                <span>KHAIRO</span>
+            </a>
+
+            <div class="nav-actions">
+                <button type="button"
+                        id="motionToggleBtn"
+                        class="motion-toggle"
+                        aria-pressed="false"
+                        aria-label="Jeda animasi bintang jatuh">
+                    <svg class="icon-svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <rect x="3" y="2.5" width="3.5" height="11" rx="1" fill="currentColor" class="icon-pause-bar" />
+                        <rect x="9.5" y="2.5" width="3.5" height="11" rx="1" fill="currentColor" class="icon-pause-bar" />
+                        <path d="M4.5 2.5L13 8L4.5 13.5V2.5Z" fill="currentColor" class="icon-play-triangle" />
+                    </svg>
+                    <span id="motionToggleLabel">Jeda Bintang</span>
+                </button>
+
+                <button type="button"
+                        id="menuToggleBtn"
+                        class="menu-toggle"
+                        aria-expanded="false"
+                        aria-controls="primaryNavMenu">
+                    <svg class="icon-svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                        <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+            </div>
+
+            <ul id="primaryNavMenu" class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#skills">Keahlian</a></li>
+                <li><a href="#projects">Proyek</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- HERO: Starfield Showcase + Horizon Awan Lavender -->
+        <section id="home" class="hero-wrapper" aria-labelledby="hero-title">
+            <div class="hero-stage">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <div class="hero-bracket-block">
+                            <p class="hero-kicker" th:text="${profile.programStudi}">Teknologi Rekayasa Perangkat Lunak (D4)</p>
+                            <h1 id="hero-title">
+                                Halo, saya <span class="hero-name" th:text="${profile.nama}">KHAIRO UMMAH DALIMUNTHE</span>
+                            </h1>
+                            <p class="hero-campus" th:text="${profile.pendidikan}">Politeknik Kelapa Sawit Citra Widya Edukasi</p>
+                        </div>
+
+                        <p class="hero-desc" th:text="${profile.deskripsi}">Mahasiswa yang tertarik pada teknologi, pemrograman, dan pengembangan aplikasi.</p>
+
+                        <div class="hero-cta-group">
+                            <a href="#projects" class="btn btn-primary">Lihat Daftar Proyek</a>
+                            <a href="#contact" class="btn btn-secondary">Kirim Pesan</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-avatar-wrap">
+                        <div class="avatar-frame">
+                            <span class="corner-star corner-star--tl" aria-hidden="true"></span>
+                            <span class="corner-star corner-star--br" aria-hidden="true"></span>
+
+                            <div class="portrait-box">
+                                <span class="portrait-initials" aria-hidden="true">KU</span>
+                                <img id="profilePhoto"
+                                     th:src="@{/images/{foto}(foto=${profile.foto})}"
+                                     alt="Foto profil Khairo Ummah Dalimunthe"
+                                     width="210"
+                                     height="210"
+                                     fetchpriority="high">
+                            </div>
+                        </div>
+
+                        <div class="avatar-tag-bracket">
+                            <span th:text="${profile.nim}">202515032</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lapisan Awan Senja Lavender di Horizon Bawah Hero -->
+                <div class="hero-clouds" aria-hidden="true">
+                    <svg class="cloud-layer cloud-layer--back" viewBox="0 0 1440 220" preserveAspectRatio="none">
+                        <path d="M0,165 C90,115 190,118 270,152 C345,95 470,92 560,142 C655,75 795,70 890,138 C985,88 1110,95 1190,145 C1275,105 1370,110 1440,150 L1440,220 L0,220 Z" fill="#5D54A4" fill-opacity="0.45"/>
+                    </svg>
+                    <svg class="cloud-layer cloud-layer--mid" viewBox="0 0 1440 200" preserveAspectRatio="none">
+                        <path d="M0,175 C115,125 225,135 310,165 C415,102 555,105 645,155 C750,86 900,88 995,148 C1095,106 1235,112 1320,158 C1375,138 1412,142 1440,155 L1440,200 L0,200 Z" fill="#9E97E6" fill-opacity="0.52"/>
+                    </svg>
+                    <svg class="cloud-layer cloud-layer--front" viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <path d="M0,145 C120,104 235,118 320,140 C425,92 545,100 630,136 C755,76 920,82 1020,132 C1120,96 1255,104 1345,138 C1395,124 1422,126 1440,134 L1440,160 L0,160 Z" fill="#D7D3FF" fill-opacity="0.34"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG SAYA: Panel Welcome & Info -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="section-header section-header--center">
+                <h2 id="about-title">Tentang Saya</h2>
+                <p class="section-lead">Ringkasan latar belakang akademik dan fokus pengembangan perangkat lunak.</p>
+            </div>
+
+            <div class="about-layout">
+                <article class="star-panel about-story">
+                    <span class="corner-star corner-star--tl" aria-hidden="true"></span>
+                    <span class="corner-star corner-star--tr" aria-hidden="true"></span>
+                    <h3 class="panel-heading">Perjalanan &amp; Minat</h3>
+                    <p>Saya adalah seorang mahasiswa yang sedang membangun perjalanan di dunia teknologi dan pengembangan perangkat lunak.</p>
+                    <p>Dengan ketertarikan pada pemrograman, UI/UX Design, dan inovasi digital, saya terus mencoba memahami bagaimana teknologi dapat digunakan untuk menjawab berbagai kebutuhan.</p>
+                    <p>Saya percaya bahwa proses belajar, keberanian mencoba, dan kreativitas merupakan bagian penting dalam menciptakan sesuatu yang luar biasa.</p>
+                </article>
+
+                <dl class="star-panel spec-ledger">
+                    <div class="spec-row">
+                        <dt>Nama Lengkap</dt>
+                        <dd th:text="${profile.nama}">KHAIRO UMMAH DALIMUNTHE</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>NIM</dt>
+                        <dd th:text="${profile.nim}">202515032</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>Program Studi</dt>
+                        <dd th:text="${profile.programStudi}">Teknologi Rekayasa Perangkat Lunak (D4)</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>Pendidikan</dt>
+                        <dd th:text="${profile.pendidikan}">Politeknik Kelapa Sawit Citra Widya Edukasi</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="star-panel education-panel">
+                <span class="corner-star corner-star--tl" aria-hidden="true"></span>
+                <span class="corner-star corner-star--br" aria-hidden="true"></span>
+                <h3 class="panel-heading">Riwayat Pendidikan</h3>
+
+                <ol class="education-timeline">
+                    <li class="education-item">
+                        <span class="education-period">Perguruan Tinggi (Sedang Ditempuh)</span>
+                        <h4 th:text="${profile.pendidikan}">Politeknik Kelapa Sawit Citra Widya Edukasi</h4>
+                        <p th:text="${profile.programStudi}">Teknologi Rekayasa Perangkat Lunak (D4)</p>
+                    </li>
+                    <li class="education-item">
+                        <span class="education-period">Sekolah Menengah Atas</span>
+                        <h4>SMA Negeri 5 Tualang</h4>
+                    </li>
+                    <li class="education-item">
+                        <span class="education-period">Sekolah Menengah Pertama</span>
+                        <h4>SMP Negeri 1 Tualang</h4>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- KEAHLIAN: Gaya Bar Segmen Bintang (STATS) + Filter -->
+        <section id="skills" class="section" aria-labelledby="skills-title">
+            <div class="section-header section-header--split">
+                <div>
+                    <h2 id="skills-title">Keahlian Teknis</h2>
+                    <p class="section-lead">Teknologi yang dipelajari dan diterapkan dalam proyek perangkat lunak.</p>
+                </div>
+
+                <div class="skill-filters" role="group" aria-label="Filter tingkat keahlian">
+                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Semua</button>
+                    <button type="button" class="filter-btn" data-filter="Menengah" aria-pressed="false">Menengah</button>
+                    <button type="button" class="filter-btn" data-filter="Dasar" aria-pressed="false">Dasar</button>
+                </div>
+            </div>
+
+            <div class="skills-empty star-panel" th:if="${#lists.isEmpty(skills)}">
+                <p>Belum ada data keahlian yang tercatat saat ini.</p>
+            </div>
+
+            <div class="star-panel skills-board" th:unless="${#lists.isEmpty(skills)}">
+                <span class="corner-star corner-star--tl" aria-hidden="true"></span>
+                <span class="corner-star corner-star--br" aria-hidden="true"></span>
+
+                <ul class="skills-list" id="skillsList">
+                    <li class="skill-stat-row"
+                        th:each="skill : ${skills}"
+                        th:attr="data-level=${skill.tingkat}">
+                        <div class="skill-stat-head">
+                            <span class="skill-name-wrap">
+                                <svg class="stat-star-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" fill="currentColor"/>
+                                </svg>
+                                <span class="skill-name" th:text="${skill.nama}">Java</span>
+                            </span>
+                            <span class="skill-tier" th:text="${skill.tingkat}">Menengah</span>
+                        </div>
+
+                        <div class="stat-bar"
+                             role="img"
+                             th:attr="data-tier=${skill.tingkat}, aria-label=|Tingkat penguasaan ${skill.nama}: ${skill.tingkat}|">
+                            <span class="stat-pip" aria-hidden="true"></span>
+                            <span class="stat-pip" aria-hidden="true"></span>
+                            <span class="stat-pip" aria-hidden="true"></span>
+                            <span class="stat-pip" aria-hidden="true"></span>
+                            <span class="stat-pip" aria-hidden="true"></span>
+                            <span class="stat-pip" aria-hidden="true"></span>
+                            <span class="stat-pip" aria-hidden="true"></span>
+                            <span class="stat-pip" aria-hidden="true"></span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <p id="skillsFilterEmpty" class="star-panel skills-empty" hidden>
+                Tidak ada keahlian untuk kategori tingkat yang dipilih. Pilih "Semua" untuk melihat seluruh daftar.
+            </p>
+        </section>
+
+        <!-- PROYEK -->
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="section-header section-header--center">
+                <h2 id="projects-title">Proyek Pilihan</h2>
+                <p class="section-lead">Kumpulan aplikasi dan rancangan antarmuka yang pernah dikerjakan.</p>
+            </div>
+
+            <div class="star-panel projects-empty" th:if="${#lists.isEmpty(projects)}">
+                <p>Belum ada proyek yang ditampilkan. Proyek baru akan muncul di sini setelah ditambahkan.</p>
+            </div>
+
+            <div class="projects-grid" th:unless="${#lists.isEmpty(projects)}">
+                <article th:each="project : ${projects}"
+                         class="star-panel project-card">
+                    <span class="corner-star corner-star--tr" aria-hidden="true"></span>
+                    <div class="project-content">
+                        <p class="project-index"
+                           th:text="'Proyek #' + ${project.id}">Proyek</p>
+                        <h3 th:text="${project.judul}">Website Portofolio</h3>
+                        <p class="project-desc" th:text="${project.deskripsi}">Deskripsi proyek</p>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="project-tech">
+                            <span class="tech-label">Teknologi</span>
+                            <strong th:text="${project.teknologi}">Java, Spring Boot</strong>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-secondary project-detail-btn"
+                                th:attr="data-title=${project.judul}, data-desc=${project.deskripsi}, data-tech=${project.teknologi}, data-id=${project.id}">
+                            Detail Proyek
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- PRESTASI -->
+        <section id="achievements" class="section" aria-labelledby="achievements-title">
+            <div class="section-header section-header--center">
+                <h2 id="achievements-title">Prestasi</h2>
+                <p class="section-lead">Pencapaian yang diraih di luar pengembangan proyek perangkat lunak.</p>
+            </div>
+
+            <article class="star-panel achievement-panel">
+                <span class="corner-star corner-star--tl" aria-hidden="true"></span>
+                <span class="corner-star corner-star--br" aria-hidden="true"></span>
+                <p class="project-index">Juara 1</p>
+                <h3>Lomba Essay Tenaco</h3>
+                <p class="project-desc">Meraih Juara 1 dalam kompetisi penulisan essay Tenaco.</p>
+            </article>
+        </section>
+
+        <!-- KONTAK -->
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="section-header section-header--center">
+                <h2 id="contact-title">Hubungi Saya</h2>
+                <p class="section-lead">Kirim pesan langsung melalui formulir atau gunakan tautan kontak berikut.</p>
+            </div>
+
+            <div class="contact-layout">
+                <aside class="star-panel contact-info">
+                    <span class="corner-star corner-star--tl" aria-hidden="true"></span>
+                    <h3>Saluran Komunikasi</h3>
+                    <p>Formulir pesan di samping terhubung langsung ke layanan portofolio. Tanggapan dikirim ke alamat email yang Anda cantumkan.</p>
+
+                    <dl class="contact-list">
+                        <div class="contact-item">
+                            <dt>Email</dt>
+                            <dd><a href="mailto:khairoummh0828@gmail.com">khairoummh0828@gmail.com</a></dd>
+                        </div>
+                        <div class="contact-item">
+                            <dt>GitHub</dt>
+                            <dd><a href="https://github.com/khairo2808" target="_blank" rel="noopener noreferrer">github.com/khairo2808</a></dd>
+                        </div>
+                    </dl>
+                </aside>
+
+                <div class="star-panel contact-form-panel">
+                    <form id="contactForm" class="contact-form" novalidate>
+                        <div class="form-field">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text"
+                                   id="nama"
+                                   name="nama"
+                                   autocomplete="name"
+                                   placeholder="Nama lengkap Anda"
+                                   required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Alamat Email</label>
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   autocomplete="email"
+                                   placeholder="nama@email.com"
+                                   required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="pesan">Pesan</label>
+                            <textarea id="pesan"
+                                      name="pesan"
+                                      rows="4"
+                                      placeholder="Tulis pesan atau keperluan Anda..."
+                                      required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="submitContactBtn" class="btn btn-primary">
+                                Kirim Pesan
+                            </button>
+                        </div>
+
+                        <p id="result" class="form-feedback" role="status" aria-live="polite" hidden></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-brand">KHAIRO.</p>
+            <p class="footer-copy">© 2026 <span th:text="${profile.nama}">Khairo Ummah Dalimunthe</span>. Seluruh hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Modal detail proyek -->
+    <dialog id="projectModal" class="project-dialog" aria-labelledby="modalTitle">
+        <div class="dialog-surface">
+            <div class="dialog-header">
+                <p id="modalIndex" class="project-index">Proyek</p>
+                <button type="button" id="closeModalBtn" class="dialog-close" aria-label="Tutup detail proyek">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                        <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <h3 id="modalTitle">Judul Proyek</h3>
+            <p id="modalDesc" class="dialog-desc"></p>
+            <div class="dialog-tech-wrap">
+                <span class="tech-label">Teknologi yang digunakan</span>
+                <ul id="modalTechList" class="dialog-tech-list"></ul>
+            </div>
+        </div>
+    </dialog>
+
+    <script th:src="@{/js/galaxy.js}" defer></script>
+</body>
+</html>
