@@ -103,7 +103,7 @@ http GET :8080/api/projects/1
 http POST :8080/api/projects judul="Sistem Absensi" deskripsi="Absensi berbasis web" teknologi="Spring Boot"
 http PUT :8080/api/projects/1 judul="Judul Baru" deskripsi="Diperbarui" teknologi="Java"
 http DELETE :8080/api/projects/1
-http POST :8080/api/contact nama="Budi" email="budi@example.com" pesan="Halo"
+http POST :8080/api/contact nama="Khairo Ummah Dalimunthe" email="khairoummh0828@gmail.com" pesan="Halo, ini pengujian endpoint kontak."
 http GET :8080/api/projects/999
 http POST :8080/api/contact nama="" email="salah" pesan=""
 ```
